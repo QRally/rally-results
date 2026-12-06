@@ -238,6 +238,24 @@
         tr.row-voided td.pb-status, tr.row-voided td.pb-action { text-decoration: none; }
         .excl-text { color: var(--fail-color); font-weight: bold; }
         .btn-small { padding: 4px 10px; font-size: 0.8rem; }
+
+        .table-wrapper { -webkit-overflow-scrolling: touch; }
+        select { max-width: 100%; }
+
+        @media (max-width: 700px) {
+            body { padding: 8px; }
+            .card { padding: 10px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.2rem; }
+            .tab-btn { padding: 8px 12px; font-size: 0.85rem; }
+            .backup-controls .btn { padding: 6px 10px; font-size: 0.8rem; }
+            th, td { padding: 8px 6px; }
+            .sticky-car { min-width: 52px; width: 52px; max-width: 52px; }
+            .sticky-crew { left: 52px; min-width: 120px; }
+            .control-selector { gap: 10px; }
+            .control-selector .control-group { flex-wrap: wrap; }
+            #toast { left: 12px; right: 12px; bottom: 12px; }
+        }
     </style>
 </head>
 <body>
@@ -291,11 +309,12 @@
 
         <div id="sectionInfo" class="rules-note" style="margin: 0 0 12px 0;"></div>
 
-        <table>
+        <div class="table-wrapper">
+        <table style="min-width: 820px;">
             <thead>
                 <tr>
-                    <th style="width: 70px;">Car #</th>
-                    <th>Crew</th>
+                    <th class="sticky-car">Car #</th>
+                    <th class="sticky-crew">Crew</th>
                     <th>Class</th>
                     <th style="width: 100px; color: var(--accent);">Due Time</th>
                     <th>Recorded Entry</th>
@@ -306,6 +325,7 @@
             </thead>
             <tbody id="batchEntryBody"></tbody>
         </table>
+        </div>
         <br>
         <button class="btn" id="btnSaveBatch">Save Control Batch &amp; Recalculate</button>
         <div class="rules-note">
@@ -326,7 +346,8 @@
             </div>
         </div>
 
-        <table>
+        <div class="table-wrapper">
+        <table style="min-width: 680px;">
             <thead>
                 <tr>
                     <th style="width: 60px;">O/A Pos</th>
@@ -341,6 +362,7 @@
             </thead>
             <tbody id="leaderboardBody"></tbody>
         </table>
+        </div>
         <div class="rules-note" id="leaderboardNote"></div>
     </div>
 
@@ -400,7 +422,8 @@
                 <input type="text" id="pbLogFilter" style="width: 80px;" placeholder="all">
             </div>
         </div>
-        <table style="margin-top: 10px;">
+        <div class="table-wrapper" style="margin-top: 10px;">
+        <table style="min-width: 760px;">
             <thead>
                 <tr>
                     <th>Time</th>
@@ -415,12 +438,14 @@
             </thead>
             <tbody id="pbLogBody"></tbody>
         </table>
+        </div>
 
         <h3>Saved penalties (editable)</h3>
         <div class="rules-note" style="margin: 0 0 10px 0;">
             These appear in the "Saved penalty" dropdown. Changes save automatically and travel with the JSON backup. Time amounts are MM:SS, fails are a whole number.
         </div>
-        <table>
+        <div class="table-wrapper">
+        <table style="min-width: 520px;">
             <thead>
                 <tr>
                     <th>Label</th>
@@ -431,6 +456,7 @@
             </thead>
             <tbody id="pbPresetBody"></tbody>
         </table>
+        </div>
         <br>
         <button class="btn btn-secondary" id="pbAddPreset">+ Add saved penalty</button>
     </div>
@@ -1036,8 +1062,8 @@ function renderBatchEntryTable(focusFirst) {
         }
 
         tr.innerHTML = `
-            <td><strong>#${esc(crew.carNo)}</strong></td>
-            <td>${esc(crew.driver)} / ${esc(crew.coDriver)}</td>
+            <td class="sticky-car"><strong>#${esc(crew.carNo)}</strong></td>
+            <td class="sticky-crew">${esc(crew.driver)} / ${esc(crew.coDriver)}</td>
             <td><span class="class-badge ${classBadgeClass(crew.class)}">${esc(crew.class || 'Unclassed')}</span></td>
             ${dueTimeHtml}
             ${inputHtml}
